@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentinelPC — Silent self-healing for Windows</title>
+  <style>
+    :root { --bg:#0b0f14; --card:#121823; --text:#e7eef8; --muted:#a7b3c4; --accent:#6ee7b7; --warn:#fde68a; --danger:#fb7185; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 18px 64px; }
+    .hero { padding: 54px 0 24px; }
+    h1 { font-size: 44px; line-height:1.1; margin:0 0 12px; letter-spacing:-0.02em; }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 18px; line-height:1.55; }
+    .cta { display:flex; gap:12px; margin-top:18px; flex-wrap:wrap; }
+    .btn { background: var(--accent); color:#062116; border:0; padding: 12px 16px; border-radius: 12px; font-weight: 700; cursor:pointer; }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid #2a3442; }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-top: 22px; }
+    .card { grid-column: span 12; background: var(--card); border:1px solid #202a38; border-radius: 16px; padding: 18px; }
+    @media(min-width:820px){ .card.half{ grid-column: span 6; } .card.third{ grid-column: span 4; } }
+    .kicker { color: var(--accent); font-weight:700; letter-spacing:0.08em; font-size:12px; text-transform: uppercase; }
+    .list { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    .list li { margin: 6px 0; }
+    .pillrow { display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .pill { padding:6px 10px; border-radius: 999px; background:#0f1520; border:1px solid #253044; color: var(--muted); font-size: 13px; }
+    .footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    input, select { width:100%; padding: 10px 12px; border-radius: 12px; border:1px solid #2a3442; background:#0f1520; color: var(--text); }
+    label { display:block; margin: 10px 0 6px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Silent self-healing for Windows</div>
+      <h1>Your PC. Self-healing. Silently.</h1>
+      <p>SentinelPC predicts slowdowns and prevents crashes <b>before they happen</b>—with zero popups, zero cloud tracking, and zero user effort.</p>
+      <p><b>Install once. Forget it exists.</b></p>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join the Private Beta</button>
+        <button class="btn secondary" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'})">How we keep it safe</button>
+      </div>
+      <div class="pillrow">
+        <span class="pill">Local-only AI</span>
+        <span class="pill">No notifications</span>
+        <span class="pill">No registry cleaning</span>
+        <span class="pill">Reversible actions</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card third">
+        <div class="kicker">1</div>
+        <h3>Learns your normal</h3>
+        <p>Builds a local baseline of your device’s performance patterns.</p>
+      </div>
+      <div class="card third">
+        <div class="kicker">2</div>
+        <h3>Predicts trouble early</h3>
+        <p>Detects performance degradation 10–15 minutes before it impacts you.</p>
+      </div>
+      <div class="card third">
+        <div class="kicker">3</div>
+        <h3>Acts safely</h3>
+        <p>Uses policy-gated, reversible actions. AI can’t touch the system directly.</p>
+      </div>
+
+      <div class="card half">
+        <div class="kicker">What it does</div>
+        <ul class="list">
+          <li>Prevents memory slowdowns (browser + background bloat)</li>
+          <li>Defers maintenance during calls, fullscreen, and renders</li>
+          <li>Safely clears temp/cache clutter (allowlist only)</li>
+          <li>Weekly digest (optional) — no real-time alerts</li>
+        </ul>
+      </div>
+
+      <div class="card half" id="trust">
+        <div class="kicker">What it never does</div>
+        <ul class="list">
+          <li>No registry cleaning</li>
+          <li>No killing apps (MVP)</li>
+          <li>No ads or bundled software</li>
+          <li>No cloud analytics by default</li>
+          <li>No collection of your files, keystrokes, or content</li>
+        </ul>
+      </div>
+
+      <div class="card" id="waitlist">
+        <div class="kicker">Private beta waitlist</div>
+        <p>We’re starting with Windows 10/11 power users (16GB+ RAM, heavy browsing, remote work, creators).</p>
+        <form onsubmit="event.preventDefault(); alert('Thanks! This is a static demo form. Replace with your email capture.');">
+          <div class="grid" style="margin-top:10px;">
+            <div class="card half" style="background:transparent;border:0;padding:0;grid-column:span 6;">
+              <label>Email</label>
+              <input type="email" required placeholder="you@domain.com" />
+            </div>
+            <div class="card half" style="background:transparent;border:0;padding:0;grid-column:span 6;">
+              <label>Primary use</label>
+              <select>
+                <option>Power browsing (lots of tabs)</option>
+                <option>Remote work / video calls</option>
+                <option>Content creation / rendering</option>
+                <option>Gaming</option>
+              </select>
+            </div>
+          </div>
+          <label>Biggest pain</label>
+          <input placeholder="Slowdowns, crashes, fans/heat, low disk space..." />
+          <div class="cta" style="margin-top:14px;">
+            <button class="btn" type="submit">Request Beta Access</button>
+            <button class="btn secondary" type="button" onclick="document.getElementById('transparency').scrollIntoView({behavior:'smooth'})">Read transparency</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="transparency">
+        <div class="kicker">Radical transparency</div>
+        <p><b>Data we collect (locally only):</b> aggregated CPU/memory/disk metrics, foreground app state, idle/fullscreen context.</p>
+        <p><b>Data we never collect:</b> files, documents, keystrokes, screenshots, browsing content.</p>
+        <p><b>Safety model:</b> AI produces proposals only → policy engine approves/denies → executor performs allowlisted actions → everything logged locally.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © SentinelPC (MVP). This page is a static prototype. Replace form capture with your provider (ConvertKit/Mailchimp/etc.).
+    </div>
+  </div>
+</body>
+</html>
